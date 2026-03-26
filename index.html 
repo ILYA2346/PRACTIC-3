@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        .catalog { width: 250px; }
+        ul { list-style: none; padding-left: 20px; margin: 0; }
+        .menu { padding-left: 0; }
+        .menu li { margin: 3px 0; cursor: pointer; }
+        .menu li span { display: block; padding: 5px; background: #eee; border-left: 3px solid red; }
+        .submenu { display: none; }
+        .submenu.open { display: block; }
+    </style>
+</head>
+<body>
+<div class="catalog">
+    <h3 style="color:red">Каталог товаров</h3>
+    <ul class="menu" id="menu">
+        <li><span>Книги</span>
+            <ul class="submenu">
+                <li><span>Отечественные</span>
+                    <ul class="submenu"><li><span>Детективы</span></li><li><span>Научная фантастика</span></li><li><span>Исторические</span></li></ul>
+                </li>
+                <li><span>Зарубежные</span>
+                    <ul class="submenu"><li><span>Детективы</span></li><li><span>Научная фантастика</span></li><li><span>Исторические</span></li></ul>
+                </li>
+            </ul>
+        </li>
+        <li><span>DVD</span>
+            <ul class="submenu">
+                <li><span>Отечественные</span>
+                    <ul class="submenu"><li><span>Детективы</span></li><li><span>Научная фантастика</span></li><li><span>Исторические</span></li></ul>
+                </li>
+                <li><span>Зарубежные</span>
+                    <ul class="submenu"><li><span>Детективы</span></li><li><span>Научная фантастика</span></li><li><span>Исторические</span></li></ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<script>
+    let menu = document.getElementById('menu');
+    
+    menu.addEventListener('click', function(event) {
+        let target = event.target;
+        
+        if (target.tagName != 'SPAN') {
+            target = target.parentElement;
+        }
+        
+        let li = target.parentElement;
+        
+        if (li.querySelector('ul')) {
+            li.querySelector('ul').classList.toggle('open');
+        } else {
+            alert('Вы можете перейти по ссылке');
+        }
+        
+        event.stopPropagation();
+    });
+    
+    let items = document.querySelectorAll('li span');
+    for (let i = 0; i < items.length; i++) {
+        items[i].addEventListener('mouseover', function() {
+            this.style.background = '#ddd';
+        });
+        
+        items[i].addEventListener('mouseout', function() {
+            this.style.background = '#eee';
+        });
+    }
+</script>
+</body>
+</html>
